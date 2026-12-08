@@ -11,3 +11,5 @@ __pycache__/
 # dados e referencias da suite de testes (pequenos, precisam ir para o git)
 !tests/data/*.pdb
 !tests/golden/**/*.dat
+!teste_dados/traj10frames.pdb
+!examples/outputs/traj_w_nj_m_c_rtt_H-dist_CMB*.dat

@@ -20,7 +20,7 @@ tests/               pytest suite
   data/              small trajectory (traj20.pdb) and groups file used by the tests
   golden/            reference outputs; golden/real/ holds the outputs on teste_dados/traj10frames.pdb
 notebooks/           analysis notebook (illiad_md00.ipynb)
-examples/outputs/    example .dat outputs read by the notebook (not versioned)
+examples/outputs/    example .dat outputs; only the two read by the notebook are versioned
 scripts/             standalone helper scripts (e.g. molecule reorientation of a .xyz)
 teste_dados/         test trajectories and groups file
 ```
@@ -135,12 +135,9 @@ In `teste_dados/`:
 - `grupos.txt` — example groups file (residues SEH and CMB, with one angle and two dihedrals)
 
 ## Analysis notebook
-`notebooks/illiad_md00.ipynb` reads the group `.dat` into a DataFrame, reorders the x-axis labels and plots the distances with a normalized color scale. It reads its inputs from `examples/outputs/` (`dir_dados` in the setup cell); open it from the `notebooks/` folder so the relative path works:
+`notebooks/illiad_md00.ipynb` reads the group `.dat` into a DataFrame, reorders the x-axis labels and plots the distances with a normalized color scale. It reads its inputs from `examples/outputs/` (`dir_dados` in the setup cell).
 
-```bash
-cd notebooks
-jupyter notebook illiad_md00.ipynb
-```
+The cells that read `traj_w_nj_m_c_rtt.pdb`, `traj_w_nj_m_c_rtt_angles_FRAMES.dat` and `traj_w_nj_m_c_rtt_dihedrals_FRAMES.dat` still expect an old output format and will fail.
 
 ## Tests
 ```bash
