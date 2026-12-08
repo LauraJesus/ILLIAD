@@ -7,3 +7,7 @@ __pycache__/
 *.dat
 *.db
 *.png
+
+# dados e referencias da suite de testes (pequenos, precisam ir para o git)
+!tests/data/*.pdb
+!tests/golden/**/*.dat
