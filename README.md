@@ -13,6 +13,18 @@ A Python rewrite of an equivalent tool originally written in C++ — the `.dat` 
 - Computes the frequency of occurrence of each angle and dihedral value (histogram)
 - Allows restricting the analysis to a time window and to a maximum distance
 
+## Repository layout
+```
+src/                 illiad.py (CLI), illiad_db.py (SQLite), dice_io.py (DICE input)
+tests/               pytest suite
+  data/              small trajectory (traj20.pdb) and groups file used by the tests
+  golden/            reference outputs; golden/real/ holds the outputs on teste_dados/traj10frames.pdb
+notebooks/           analysis notebook (illiad_md00.ipynb)
+examples/outputs/    example .dat outputs read by the notebook (not versioned)
+scripts/             standalone helper scripts (e.g. molecule reorientation of a .xyz)
+teste_dados/         test trajectories and groups file
+```
+
 ## Requirements
 - Python 3
 - NumPy
@@ -121,10 +133,35 @@ In `teste_dados/`:
 - `teste.pdb` — the full trajectory (~177 MB)
 - `f57360_menor_ep.pdb` — lowest potential energy frame
 - `grupos.txt` — example groups file (residues SEH and CMB, with one angle and two dihedrals)
-- `illiad_md00.ipynb` — analysis notebook: reads the group `.dat` into a DataFrame, reorders the x-axis labels and plots the distances with a normalized color scale
+
+## Analysis notebook
+`notebooks/illiad_md00.ipynb` reads the group `.dat` into a DataFrame, reorders the x-axis labels and plots the distances with a normalized color scale. It reads its inputs from `examples/outputs/` (`dir_dados` in the setup cell); open it from the `notebooks/` folder so the relative path works:
+
+```bash
+cd notebooks
+jupyter notebook illiad_md00.ipynb
+```
+
+## Tests
+```bash
+pip install pytest
+python -m pytest
+```
+
+- `test_regression.py` runs the cases of `tests/cases.py` on `tests/data/traj20.pdb` and compares the outputs with `tests/golden/<case>/`
+- `test_real_data.py` runs on `teste_dados/traj10frames.pdb` and compares with `tests/golden/real/`; it is skipped when that PDB or the golden files are missing
+- `test_dice.py`, `test_physics.py`, `test_units.py` cover the DICE input, physical checks and helper functions
+
+Numbers may differ by one unit in the last printed decimal; anything else is a failure.
+
+Recreate golden files **only** when an output change is intended and checked by hand, using the version you trust:
+
+```bash
+python tests/make_golden.py                    # tests/golden/<case>/ from src/illiad.py
+python src/illiad.py teste_dados/traj10frames.pdb -r SEH     -g teste_dados/grupos.txt -o tests/golden/real/traj   # tests/golden/real/
+```
 
 ## Limitations / next steps
 - The `--all` flag is declared in argparse but not used yet: per-frame distances are not saved, only the means
 - The `[energy]` section is recognized by the groups file parser, but no energy calculation has been implemented
-- No automated tests
 - Reads PDB only — other trajectory formats supported by MDAnalysis have not been tested
